@@ -1,0 +1,129 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- <h1>All listings</h1> -->
+
+<style>
+  #filters {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .filter {
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .filter:hover {
+    background-color: #463f3f4d;
+    color: white;
+  }
+
+  .fire {
+    color: #f57648;
+  }
+
+  i {
+    margin-right: 0.1rem;
+    font-size: 20px;
+  }
+
+  .tax-info {
+    display: none;
+  }
+  .tax-toggle {
+    margin-left: auto;
+    align-self: center;
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="filters">
+  <div class="filter">
+    <i class="fa-solid fa-fire fire"></i>
+    Trending
+  </div>
+
+  <div class="filter">
+    <i class="fa-solid fa-bed"></i>
+    Rooms
+  </div>
+
+  <div class="filter">
+    <i class="fa-solid fa-mountain-city"></i>
+    Iconic-city
+  </div>
+
+  <div class="filter">
+    <i class="fa-solid fa-mountain"></i>
+    Mountains
+  </div>
+
+  <div class="filter"><i class="fa-brands fa-fort-awesome"></i> castles</div>
+
+  <div class="filter">
+    <i class="fa-solid fa-person-swimming"></i> swimming-pools
+  </div>
+
+  <div class="filter"><i class="fa-solid fa-tent"></i> camping</div>
+
+  <!-- <div class="filter"><i class="fa-solid fa-umbrella-beach"></i> beach</div> -->
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      />
+      <label class="form-check-label" for="switchCheckDefault"
+        >Display Taxes</label
+      >
+    </div>
+  </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 mt-3">
+  <% for(let listing of listings) { %>
+  <a href="/listings/<%=listing._id%>" class="listing-link">
+    <div class="card col mb-2 listing-card" style="width: 20rem">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="<%=listing.image.filename%>"
+      />
+      <div class="card-img-overlay"></div>
+      <div class="card-body">
+        <p class="card-text">
+          <b> <%= listing.title %></b> <br />
+          &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+          <i class="tax-info" style="font-size: 14px; color: gray">
+            &nbsp; &nbsp; +18% GST</i
+          >
+        </p>
+      </div>
+    </div>
+  </a>
+
+  <% } %>
+</div>
+
+<script>
+  let taxToggle = document.getElementById("switchCheckDefault");
+  taxToggle.addEventListener("click", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for (let info of taxInfo) {
+      if (taxToggle.checked) {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+    }
+  });
+</script>
