@@ -5,6 +5,7 @@ if (process.env.NODE_ENV !== "production") {
 const express = require("express");
 const app = express();
 const port = 3000;
+const host = "0.0.0.0";
 const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
@@ -25,9 +26,12 @@ const users = require("./routes/user.js");
 const dbUrl =
   process.env.ATLASDB_URL || "mongodb://localhost:27017/wanderLustDb";
 
+//when using MongoDB Atlas local
+// const dbUrl = "mongodb://localhost:27017/wanderLustDb";
+
 if (!process.env.ATLASDB_URL) {
   throw new Error(
-    "MongoDB connection string is missing! Set ATLASDB_URL in your .env file."
+    "MongoDB connection string is missing! Set ATLASDB_URL in your .env file.",
   );
 }
 
@@ -132,4 +136,5 @@ app.use((err, req, res, next) => {
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
+  // console.log(`Server is running on http://${host}:${port}`);
 });

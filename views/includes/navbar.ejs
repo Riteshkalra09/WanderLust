@@ -4,6 +4,7 @@
     color: white;
     border-radius: 25px;
     padding: 0rem 1rem;
+    white-space: nowrap;
   }
   .btn-search:hover {
     background-color: #e31c4f;
@@ -17,7 +18,25 @@
 
   .search-bar input {
     border-radius: 25px;
-    padding: 0.5rem 2rem;
+    padding: 0.5rem 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .search-bar {
+      width: 100%;
+    }
+    
+    .search-bar form {
+      width: 100%;
+    }
+    
+    .search-bar input {
+      width: 100%;
+    }
+    
+    .btn-search i {
+      display: none;
+    }
   }
 </style>
 
@@ -42,12 +61,18 @@
         <a class="nav-link" href="/listings">Explore</a>
       </div>
       <div class="navbar-nav ms-auto search-bar">
-        <form class="d-flex" role="search">
+        <form class="d-flex" role="search" action="/listings" method="GET" id="searchForm"   >
           <input
             class="form-control me-2"
             type="search"
+            name="search"
+            id="searchInput"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
             placeholder="Search Destinations"
             aria-label="Search"
+            minlength="2"
+            pattern="[A-Za-z\s]+"
+             title="Please enter at least 2 letters"
           />
           <button class="btn btn-search" type="submit">
             <i class="fa-solid fa-magnifying-glass"></i>Search
@@ -68,3 +93,27 @@
     </div>
   </div>
 </nav>
+
+
+<script>
+  document.getElementById('searchForm')?.addEventListener('submit', function(e) {
+    const searchInput = document.getElementById('searchInput');
+    const searchValue = searchInput.value.trim();
+    
+    // Check if search is empty or too short
+    if (searchValue.length < 2) {
+      e.preventDefault(); // Stop form submission
+      alert('Please enter at least 2 characters to search');
+      searchInput.focus();
+      return false;
+    }
+    
+    // Check if search contains only spaces
+    if (searchValue.length === 0) {
+      e.preventDefault();
+      alert('Please enter a destination to search');
+      searchInput.focus();
+      return false;
+    }
+  });
+</script>

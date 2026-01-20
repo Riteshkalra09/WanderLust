@@ -5,8 +5,29 @@ const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 // get all listings / index route
 module.exports.index = async (req, res) => {
-  const allListings = await Listing.find();
-  return res.render("listings/index.ejs", { listings: allListings });
+  const { category, search } = req.query;
+
+  let filter = {};
+  if (category) {
+    filter.category = category;
+  }
+
+  // Validate and filter by search query
+  if (search) {
+    filter.$or = [
+      { location: { $regex: search, $options: "i" } }, // Search in location
+      { country: { $regex: search, $options: "i" } }, // Search in country
+      { title: { $regex: search, $options: "i" } }, // Search in title
+      { description: { $regex: search, $options: "i" } }, // Search in description
+    ];
+  }
+
+  const allListings = await Listing.find(filter);
+  return res.render("listings/index.ejs", {
+    listings: allListings,
+    searchQuery: search || "",
+    selectedCategory: category || "",
+  });
 };
 
 // new listing form
@@ -40,8 +61,18 @@ module.exports.createNewListing = async (req, res, next) => {
   let url = req.file.path;
   let filename = req.file.filename;
 
-  let { title, description, image, price, location, country } = req.body;
-  let listing = { title, description, image, price, location, country };
+  let { title, description, image, price, location, country, category } =
+    req.body;
+  let listing = {
+    title,
+    description,
+    image,
+    price,
+    location,
+    country,
+    category,
+  };
+
   let newListing = new Listing(listing);
   newListing.owner = req.user._id;
   newListing.image = { url: url, filename: filename };
@@ -77,7 +108,7 @@ module.exports.updateListing = async (req, res) => {
     {
       new: true,
       runValidators: true,
-    }
+    },
   );
 
   if (typeof req.file !== "undefined") {

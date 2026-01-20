@@ -2,6 +2,7 @@ const Listing = require("./models/listing");
 const Review = require("./models/review.js");
 const ExpressError = require("./utils/ExpressError");
 const { listingSchema, reviewSchema } = require("./schema.js");
+const { query, validationResult } = require("express-validator");
 
 // for checking if user is logged in
 module.exports.isLoggedIn = (req, res, next) => {
@@ -75,3 +76,38 @@ module.exports.isReviewAuthor = async (req, res, next) => {
   }
   next();
 };
+
+// for validate search query
+module.exports.validateSearch = [
+  query("search")
+    .optional()
+    .trim()
+    .isLength({ min: 2, max: 50 })
+    .withMessage("Search must be between 2 and 50 characters")
+    .matches(/^[A-Za-z\s,.-]+$/)
+    .withMessage(
+      "Search can only contain letters, spaces, and basic punctuation",
+    ),
+
+  query("category")
+    .optional()
+    .isIn([
+      "Rooms",
+      "Iconic-city",
+      "Mountains",
+      "Castles",
+      "Swimming-pools",
+      "Camping",
+      "Beach",
+    ])
+    .withMessage("Invalid category"),
+
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      req.flash("error", errors.array()[0].msg);
+      return res.redirect("/listings");
+    }
+    next();
+  },
+];

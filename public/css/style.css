@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Plus Jakarta Sans", sans-serif !important;
   display: flex;
@@ -39,18 +43,37 @@ body {
   text-decoration: underline;
 }
 
+.f-info-social i {
+  font-size: 1.8rem;
+  margin: 0 0.5rem;
+}
+
+.f-info-social i:hover {
+  color: grey;
+  transition: 0.2s ease-in-out;
+}
+
 /* cards */
 .listing-card {
   border: none !important;
   margin-bottom: 2rem;
   transition: 0.2s ease-in-out;
+  width: 100% !important;
+  max-width: 100%;
 }
 .listing-card:hover {
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  box-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
   transition: 0.2s ease-in-out;
   transform: scale(1.01);
   border-radius: 1rem !important;
 }
+
+.listings-container {
+  padding: 0 1rem;
+}
+
 .card-img-top {
   border-radius: 1rem !important;
   width: 100% !important;
@@ -87,22 +110,183 @@ body {
   font-weight: 500;
 }
 
-/* show page */
+/* Show Page Responsive Styles */
 .show-img {
-  height: 30vh;
+  height: 250px;
+  object-fit: cover;
 }
+
+@media (min-width: 576px) {
+  .show-img {
+    height: 300px;
+  }
+}
+
+@media (min-width: 768px) {
+  .show-img {
+    height: 350px;
+  }
+}
+
+@media (min-width: 992px) {
+  .show-img {
+    height: 400px;
+  }
+}
+
+/* Buttons responsive */
 .btns {
   display: flex;
+  gap: 1rem;
 }
 
-.show-card {
-  padding-left: 0;
-  padding-right: 0;
+.btns form {
+  margin: 0;
 }
 
+/* Map responsive  */
 #map {
   width: 100%;
-  height: 400px;
+  height: 300px;
   border-radius: 1rem;
   margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  #map {
+    height: 400px;
+  }
+}
+
+@media (min-width: 992px) {
+  #map {
+    height: 450px;
+  }
+}
+
+/*Review cards */
+.card.shadow-sm {
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+}
+
+.card.shadow-sm:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* iPhone 16 Pro specific (430x932) */
+@media (max-width: 430px) {
+  .scrollContainer {
+    padding: 0 0.25rem;
+  }
+
+  #filters {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .filter {
+    font-size: 13px;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .tax-toggle {
+    padding: 0.3rem 0.4rem;
+  }
+
+  .tax-toggle label {
+    font-size: 13px;
+  }
+
+  .listings-container {
+    padding: 0 0.25rem;
+  }
+
+  .card-img-top {
+    height: 14rem !important;
+  }
+
+  .show-img {
+    height: 220px;
+  }
+
+  .card-body {
+    padding: 1rem !important;
+  }
+
+  #map {
+    height: 250px;
+  }
+
+  .btns {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/*Navbar responsive improvements */
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .search-bar {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .search-bar input {
+    font-size: 14px;
+    padding: 0.4rem 1rem;
+  }
+
+  .btn-search {
+    font-size: 14px;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Card grid improvements */
+@media (max-width: 576px) {
+  .row-cols-1 > * {
+    width: 100% !important;
+    padding: 0 0.5rem;
+  }
+
+  .listing-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .card-img-top {
+    height: 16rem !important;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .card-img-top {
+    height: 18rem !important;
+  }
+}
+
+/* Container padding for mobile */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Footer responsive */
+@media (max-width: 576px) {
+  .f-info {
+    height: auto;
+    padding: 1.5rem 1rem;
+    font-size: 14px;
+  }
+
+  .f-info-social i {
+    font-size: 1.5rem;
+  }
 }
